@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Noma en la calle</title>
+<meta name="claude:search" content="Práctica de comprensión oral en inglés para hispanohablantes. Se escucha a alguien en una situación real, se elige qué ha querido decir y se practica cómo volver a la conversación. Incluye ruido de fondo, voces de Estados Unidos y Reino Unido y respuestas útiles. Diseño sobrio en crema y negro, para móvil. Listening practice, ear training.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#171714);--card:light-dark(#fffdf8,#22221e);--ink:light-dark(#171714,#f3f0e8);--muted:light-dark(#625f58,#aaa69b);--line:light-dark(#dcd8ce,#3a3933);--soft:light-dark(#ebe7dc,#2d2c27);--accent:light-dark(#1f4d3b,#8fcbb0);--ok:light-dark(#e2eee6,#1f3a2e);--bad:light-dark(#f4e4e0,#452a27);--danger:light-dark(#8b2e2e,#f0a79e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{width:min(100%,560px);margin:0 auto;padding:22px 18px 48px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.045em;margin:18px 0 10px}
+h2{font-size:20px;letter-spacing:-.025em;margin:34px 0 10px}
+p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:14px}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:12px 16px;font-weight:650}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.main{background:var(--ink);color:var(--bg);border-color:var(--ink);width:100%;font-weight:750;min-height:56px}
+.group{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;margin-bottom:10px;padding:15px 16px}
+.group span{font-weight:400;color:var(--muted);font-size:14px}.group .n+span{grid-column:1/-1}.group .n{text-align:right;white-space:nowrap}
+.bar{grid-column:1/-1;height:5px;border-radius:9px;background:var(--soft);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--soft);border-radius:16px;padding:4px}
+.seg button{border:0;background:none;min-height:44px;padding:6px 4px;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.top button{border:0;background:none;padding:8px 0;color:var(--muted);font-size:15px}
+.stage{display:grid;justify-items:center;gap:14px;text-align:center;padding:26px 0 22px}
+.stage p{margin:0;font-size:19px;line-height:1.35;font-weight:600;max-width:24ch}
+.play{width:104px;height:104px;border-radius:50%;background:var(--ink);color:var(--bg);border:0;display:grid;place-items:center}
+.play svg{width:40px;height:40px;fill:currentColor}.play.on{animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px var(--soft)}}
+@media(prefers-reduced-motion:reduce){.play.on{animation:none;box-shadow:0 0 0 10px var(--soft)}}
+.stack{display:grid;gap:10px}.stack button{text-align:left}
+.stack .lost{text-align:center;border-style:dashed;margin-top:6px}
+.box.right{background:var(--ok)}.box.wrong{background:var(--bad);color:var(--danger)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+.en{font-size:25px;line-height:1.25;font-weight:720;letter-spacing:-.025em;margin:0 0 6px}
+.sound{font-size:17px;font-weight:650;background:var(--soft);border-radius:12px;padding:10px 12px;margin:14px 0 8px}
+.again{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.again button{padding:8px 6px;font-size:14px}
+.line{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0;padding-bottom:0}
+.line button{width:48px;padding:0;border-radius:50%;display:grid;place-items:center}.line svg{width:18px;height:18px;fill:currentColor}
+.line b{display:block;line-height:1.3}.line span{color:var(--muted);font-size:14px}
+.big{font-size:72px;line-height:1;font-weight:780;letter-spacing:-.06em;margin:16px 0 4px}
+.err{color:var(--danger)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="scenes.js"></script>
+<script>
+{
+const GROUPS=NOMA_CALLE_GROUPS,SCENES=NOMA_CALLE_SCENES,RESCUES=NOMA_CALLE_RESCUES,KEY='noma_calle_v1';
+const NOISE=[['auto','Según el sitio'],['0','Silencio'],['0.3','Bar'],['0.7','Feria']];
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+const app=document.getElementById('app'),byId=id=>SCENES.find(s=>s.id===id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// seen[id] = {n: veces, ok: entendida a la primera la última vez, at: fecha}
+let store={seen:{},noise:'auto'};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x.seen==='object'&&x.seen)store={seen:x.seen,noise:NOISE.some(n=>n[0]===x.noise)?x.noise:'auto'}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+
+/* Sonido */
+const voice=new Audio(),crowd=new Audio('audio/crowd.mp3');crowd.loop=true;
+let token=0;
+function stop(){token++;voice.pause();crowd.pause()}
+function noiseFor(s){return store.noise!=='auto'?+store.noise:s.group==='fair'?.6:0}
+// Devuelve true si se ha oído entera; false si otra acción la ha cortado o ha fallado.
+function say(file,{rate=1,noise=0}={}){
+  stop();const mine=token;
+  return new Promise(done=>{
+    const end=ok=>{voice.onended=voice.onerror=null;if(mine===token){crowd.pause()}done(ok&&mine===token)};
+    const go=()=>{if(mine!==token)return done(false);voice.play().catch(()=>end(false))};
+    voice.src='audio/'+file+'.mp3';voice.preservesPitch=true;voice.playbackRate=rate;
+    voice.onended=()=>end(true);voice.onerror=()=>end(false);
+    // Con ruido, el murmullo empieza antes que la voz, como en la vida real.
+    if(noise>0){crowd.volume=noise;crowd.currentTime=Math.random()*12;crowd.play().then(()=>setTimeout(go,900),go)}else go();
+  });
+}
+
+/* Qué toca: lo que se escapó vuelve entre escenas nuevas; nunca hay fechas ni deuda. */
+let run=null;
+function pick(){
+  const pool=SCENES.filter(s=>!run.group||s.group===run.group);
+  const recent=run.log.slice(-Math.min(6,pool.length-1)).map(x=>x.id);
+  const free=pool.filter(s=>!recent.includes(s.id));
+  const missed=free.filter(s=>store.seen[s.id]&&!store.seen[s.id].ok).sort((a,b)=>store.seen[a.id].at-store.seen[b.id].at);
+  const fresh=free.filter(s=>!store.seen[s.id]);
+  const known=free.filter(s=>store.seen[s.id]?.ok).sort((a,b)=>store.seen[a.id].at-store.seen[b.id].at);
+  if(missed.length&&(run.log.length%3===2||!fresh.length))return missed[0];
+  if(fresh.length){
+    const last=run.log.length?byId(run.log.at(-1).id).group:null,other=fresh.filter(s=>s.group!==last);
+    const from=other.length?other:fresh;return from[Math.floor(Math.random()*from.length)];
+  }
+  return known[0]||free[0];
+}
+function next(){
+  const s=pick(),n=store.seen[s.id]?.n||0;
+  const opts=[s.es,...s.wrong].map((t,i)=>({t,ok:i===0}));
+  for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+  run.now={s,take:n%2?'b':'a',opts,plays:0,lost:false,rescue:false,pick:null,busy:false,err:false};
+  draw();scrollTo(0,0);
+}
+function start(group){run={group:group||null,log:[],now:null};next()}
+async function listen(rate=1,take){
+  const c=run.now;c.busy=true;c.err=false;draw();
+  const ok=await say(c.s.id+'-'+(take||c.take),{rate,noise:noiseFor(c.s)});
+  if(run?.now!==c)return;
+  c.busy=false;if(ok)c.plays++;else c.err=c.plays===0;draw();
+}
+async function recover(id){
+  const c=run.now;c.busy=true;c.rescue=false;draw();
+  const said=await say(id);
+  if(run?.now!==c)return;
+  if(said)await listen(.8);else{c.busy=false;draw()}
+}
+function answer(i){
+  const c=run.now;if(c.pick!==null)return;
+  stop();c.busy=false;c.pick=i;
+  const first=c.opts[i].ok&&c.plays===1&&!c.lost;
+  store.seen[c.s.id]={n:(store.seen[c.s.id]?.n||0)+1,ok:first,at:Date.now()};save();
+  run.log.push({id:c.s.id,first,ok:c.opts[i].ok,lost:c.lost});draw();scrollTo(0,0);
+}
+
+/* Pantallas */
+const seg=()=>`<div class="seg" role="group" aria-label="Ruido de fondo">${NOISE.map(([v,t])=>`<button data-noise="${v}" aria-pressed="${store.noise===v}">${t}</button>`).join('')}</div>`;
+const line=(file,en,es)=>`<div class="line"><button data-say="${file}" aria-label="Escuchar: ${esc(en)}">${PLAY}</button><div><b lang="en">${esc(en)}</b><span>${esc(es)}</span></div></div>`;
+function home(){
+  const any=Object.keys(store.seen).length;
+  return `${location.pathname.includes('/calle/')?'<a href="../">Volver a Noma</a>':''}
+  <h1>En la calle</h1><p class="muted">Alguien te habla. Escucha, quédate con la idea y, si te pierdes, vuelve a la conversación. Usa el rato que tengas y para cuando quieras.</p>
+  <button class="main" data-start="">${any?'Seguir con un poco de todo':'Empezar con un poco de todo'}</button>
+  <h2>O elige dónde te cuesta</h2>${GROUPS.map(g=>{const all=SCENES.filter(s=>s.group===g.id),ok=all.filter(s=>store.seen[s.id]?.ok).length;
+    return `<button class="group" data-start="${g.id}">${esc(g.name)}<span class="n">${ok} de ${all.length} a la primera</span><span>${esc(g.note)}</span><div class="bar"><i style="width:${ok/all.length*100}%"></i></div></button>`}).join('')}
+  <h2>Ruido de fondo</h2>${seg()}<p class="muted small" style="margin-top:8px">«Según el sitio» pone murmullo solo en las ferias.</p>
+  <h2>Tres frases para volver</h2><p class="muted">Dilas en voz alta. Son las que te sacan del apuro cuando pierdes el hilo.</p>
+  <div class="box" style="padding-block:4px 16px">${RESCUES.map(r=>line(r.id,r.en,r.es+' '+r.use+'.')).join('')}</div>
+  <p class="muted small">Prototipo. Las voces son sintéticas: imitan el ritmo y las palabras de cada sitio, pero el acento de Texas no es auténtico. Tu avance se guarda solo en este navegador.</p>`;
+}
+function scene(){
+  const c=run.now,s=c.s,g=GROUPS.find(x=>x.id===s.group);
+  const head=`<div class="top"><button data-end>Terminar</button><span class="muted small">${esc(g.name)}</span></div>`;
+  if(c.pick!==null)return head+result(c);
+  let body;
+  if(c.rescue)body=`<p class="muted">Elige una y dila en voz alta. La otra persona te lo repetirá más despacio.</p><div class="stack">${RESCUES.map(r=>`<button data-rescue="${r.id}"><span lang="en">${esc(r.en)}</span><br><span class="muted small" style="font-weight:400">${esc(r.es)}</span></button>`).join('')}</div>`;
+  else if(c.plays&&!c.busy)body=`<h2 style="margin-top:0">¿Con qué te quedas?</h2><div class="stack">${c.opts.map((o,i)=>`<button data-pick="${i}">${esc(o.t)}</button>`).join('')}<button class="lost" data-lost>Me he perdido</button></div>`;
+  else body=`<p class="muted" style="text-align:center">${c.busy?'No busques cada palabra. Quédate con la idea.':'Las opciones aparecen cuando termines de escuchar.'}</p>`;
+  return `${head}<div class="stage"><p>${esc(s.where)}</p><button class="play ${c.busy?'on':''}" data-listen aria-label="${c.plays?'Escuchar otra vez':'Escuchar'}" ${c.busy?'disabled':''}>${PLAY}</button>
+  <span class="small ${c.err?'err':'muted'}" role="status">${c.err?'No se ha podido reproducir. Comprueba la conexión y pulsa otra vez.':c.busy?'Escuchando…':c.plays?'Puedes repetirla':'Pulsa para escuchar'}</span></div>${body}`;
+}
+function result(c){
+  const s=c.s,o=c.opts[c.pick],first=run.log.at(-1).first;
+  const msg=first?'A la primera.':o.ok?(c.lost?'Te perdiste y has vuelto. De eso se trata.':'Lo has pillado al repetir.'):'No era eso.';
+  return `<div class="box ${o.ok?'right':'wrong'}" role="status"><b>${msg}</b>${o.ok?'':`<br>Elegiste: ${esc(o.t)}`}</div>
+  <p class="en" lang="en">${esc(s.en)}</p><p>${esc(s.es)}</p>
+  <div class="again"><button data-again="slow">Más despacio</button><button data-again="same">Otra vez</button><button data-again="other">Otra voz</button></div>
+  <p class="sound">${esc(s.sound)}</p><p>${esc(s.tip)}</p>
+  <h2>Puedes contestar</h2><div class="box" style="padding-block:4px 16px">${line(s.id+'-r',s.reply,s.replyEs)}</div>
+  <button class="main" data-next>Siguiente</button>${first?'':'<p class="muted small" style="margin-top:12px">Volverá más adelante con otra voz.</p>'}`;
+}
+function summary(){
+  const l=run.log,first=l.filter(x=>x.first).length,back=l.filter(x=>x.lost&&x.ok).length,miss=l.filter(x=>!x.first).map(x=>byId(x.id));
+  return `<h1>Hasta la próxima</h1><p class="big">${first} de ${l.length}</p><p class="muted">entendidas a la primera.${back?` Además, te perdiste y volviste ${back===1?'una vez':back+' veces'}.`:''}</p>
+  ${miss.length?`<h2>Se te escaparon</h2><div class="box" style="padding-block:4px 16px">${[...new Set(miss)].map(s=>line(s.id+'-a',s.en,s.es)).join('')}</div>`:''}
+  <button class="main" data-more>Seguir un poco más</button><button style="width:100%;margin-top:10px" data-home>Volver al inicio</button>`;
+}
+function draw(){app.innerHTML=!run?home():run.now?scene():summary()}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=run?.now;
+  if('start' in d)start(d.start);
+  else if('noise' in d){store.noise=d.noise;save();draw()}
+  else if('say' in d)say(d.say);
+  else if('listen' in d)listen();
+  else if('pick' in d)answer(+d.pick);
+  else if('lost' in d){c.lost=true;c.rescue=true;draw()}
+  else if('rescue' in d)recover(d.rescue);
+  else if('again' in d)say(c.s.id+'-'+(d.again==='other'?(c.take==='a'?'b':'a'):c.take),{rate:d.again==='slow'?.75:1,noise:d.again==='slow'?0:noiseFor(c.s)});
+  else if('next' in d||'more' in d){stop();next()}
+  else if('end' in d){stop();if(run.log.length)run.now=null;else run=null;draw();scrollTo(0,0)}
+  else if('home' in d){stop();run=null;draw();scrollTo(0,0)}
+});
+draw();
+}
+</script>
+</body>
+</html>

@@ -12,6 +12,8 @@ on:
       - 'packs/**'
       - 'readers/**'
       - tests/content-expansion.test.cjs
+      - 'calle/**'
+      - tests/calle.test.cjs
       - .github/workflows/session-tests.yml
   workflow_dispatch:
 
