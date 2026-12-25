@@ -1711,6 +1711,11 @@ function home(){
       ${relevantDue?`<div class="session-row"><span>Forget Me listo</span><em>${Math.min(2,relevantDue)}</em></div>`:''}
       <button class="primary" onclick="buildSession()">Empezar</button>
     </section>
+    <section class="card listen-home-card">
+      <div class="session-title"><strong>En la calle</strong><span>prototipo</span></div>
+      <p class="listen-home-copy">Entiende a la gente en Estados Unidos, Reino Unido, restaurantes y ferias con ruido, y vuelve a la conversación si te pierdes.</p>
+      <a class="secondary" href="./calle/" style="display:grid;place-items:center;text-decoration:none">Abrir En la calle</a>
+    </section>
     ${state.activePackId==='everyday'?`<section class="card listen-home-card">
       <div class="session-title"><strong>Listen Once</strong><span>${dueListen?'10 ejercicios · con repaso':'10 audios'}</span></div>
       <p class="listen-home-copy">Escucha una frase una sola vez y escribe exactamente lo que hayas entendido.</p>
