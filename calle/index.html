@@ -138,7 +138,7 @@ function home(){
   <h2>Ruido de fondo</h2>${seg()}<p class="muted small" style="margin-top:8px">«Según el sitio» pone murmullo solo en las ferias.</p>
   <h2>Tres frases para volver</h2><p class="muted">Dilas en voz alta. Son las que te sacan del apuro cuando pierdes el hilo.</p>
   <div class="box" style="padding-block:4px 16px">${RESCUES.map(r=>line(r.id,r.en,r.es+' '+r.use+'.')).join('')}</div>
-  <p class="muted small">Prototipo. Las voces son sintéticas: imitan el ritmo y las palabras de cada sitio, pero el acento de Texas no es auténtico. Tu avance se guarda solo en este navegador.</p>`;
+  <p class="muted small">Prototipo. Las voces son sintéticas: usan las palabras y el ritmo de cada zona, pero no su acento auténtico. Tu avance se guarda solo en este navegador.</p>`;
 }
 function scene(){
   const c=run.now,s=c.s,g=GROUPS.find(x=>x.id===s.group);
@@ -157,7 +157,7 @@ function result(c){
   return `<div class="box ${o.ok?'right':'wrong'}" role="status"><b>${msg}</b>${o.ok?'':`<br>Elegiste: ${esc(o.t)}`}</div>
   <p class="en" lang="en">${esc(s.en)}</p><p>${esc(s.es)}</p>
   <div class="again"><button data-again="slow">Más despacio</button><button data-again="same">Otra vez</button><button data-again="other">Otra voz</button></div>
-  <p class="sound">${esc(s.sound)}</p><p>${esc(s.tip)}</p>
+  <p class="sound">${esc(s.sound)}</p><p>${esc(s.tip)}</p>${s.zone?`<p class="muted small">Dónde se oye: ${esc(s.zone)}</p>`:''}
   <h2>Puedes contestar</h2><div class="box" style="padding-block:4px 16px">${line(s.id+'-r',s.reply,s.replyEs)}</div>
   <button class="main" data-next>Siguiente</button>${first?'':'<p class="muted small" style="margin-top:12px">Volverá más adelante con otra voz.</p>'}`;
 }

@@ -15,6 +15,7 @@ from piper_tts import PiperVoice, SynthesisConfig
 VOICES = {
     "joe": ("en_US-joe-medium", 0), "kristin": ("en_US-kristin-medium", 0),
     "lib1": ("en_US-libritts_r-medium", 3), "lib2": ("en_US-libritts_r-medium", 8),
+    "lib3": ("en_US-libritts_r-medium", 20), "lib4": ("en_US-libritts_r-medium", 45), "lib5": ("en_US-libritts_r-medium", 71),
     "north": ("en_GB-northern_english_male-medium", 0), "alba": ("en_GB-alba-medium", 0),
     "uk1": ("en_GB-vctk-medium", 107), "uk2": ("en_GB-vctk-medium", 18), "uk3": ("en_GB-vctk-medium", 81),
 }

@@ -1,7 +1,7 @@
 # Changelog
 
 ## Sin publicar — En la calle (prototipo)
-- Práctica de escucha con 48 escenas: Texas, restaurantes, Reino Unido, habla rápida y ferias con ruido.
+- Práctica de escucha con 56 escenas: Estados Unidos, restaurantes, Reino Unido, habla rápida y ferias con ruido.
 - «Me he perdido» practica una frase para volver a la conversación y repite la escena más despacio.
 - Sin duración fija, rachas ni objetivo diario. Lo que se escapa vuelve con otra voz.
 - Página independiente en `calle/`, con su propio avance local; todavía no funciona sin conexión ni entra en la copia JSON.
